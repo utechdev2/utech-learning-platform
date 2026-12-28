@@ -170,10 +170,10 @@ export default function Home() {
     try { preference = localStorage.getItem("utech-theme") || "auto"; } catch {}
     setSeason(q && q in THEMES ? q as Key : preference === "auto" ? getSeason() : themeToHomeKey[preference] || getSeason());
     const syncTheme = (event: Event) => { const value = (event as CustomEvent<string>).detail; setSeason(value === "auto" ? getSeason() : themeToHomeKey[value] || getSeason()); };
-    window.addEventListener("utech-theme-applied", syncTheme);
-    return () => window.removeEventListener("utech-theme-applied", syncTheme);
     setNext(nextEvent(new Date()));
     try { setEffects(localStorage.getItem("utech-effects") !== "off"); } catch {}
+    window.addEventListener("utech-theme-applied", syncTheme);
+    return () => window.removeEventListener("utech-theme-applied", syncTheme);
   }, []);
 
   useEffect(() => {

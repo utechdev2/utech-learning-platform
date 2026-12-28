@@ -13,7 +13,11 @@ function getSeason(date: Date): ThemeKey {
   const month=date.getMonth()+1,day=date.getDate(),year=date.getFullYear();
   const today=new Date(year,date.getMonth(),day),easter=easterSunday(year);
   const start=new Date(year,easter.getMonth(),easter.getDate()-5),end=new Date(year,easter.getMonth(),easter.getDate()+1);
+  const eidDates=["2027-03-10","2027-05-17","2028-02-27","2028-05-05"];
+  const near=(target:Date,before:number,after:number)=>{const delta=(today.getTime()-target.getTime())/864e5;return delta>=-before&&delta<=after;};
+  if(eidDates.some(value=>near(new Date(value+"T00:00"),1,2)))return "eid";
   if(today>=start&&today<=end)return "easter";
+  if(month===3&&day>=5&&day<=7)return "independence";
   if((month===12&&day>=27)||(month===1&&day<=7))return "new-year";
   if(month===12&&day<=26)return "christmas";
   if(month===2&&day>=7&&day<=15)return "valentines";
@@ -21,8 +25,8 @@ function getSeason(date: Date): ThemeKey {
   if(month>=6&&month<=8)return "summer";
   if(month===9&&day<=21)return "back-to-school";
   if((month===9&&day>=22)||(month===10&&day<=14))return "autumn";
-  if((month===10&&day>=15)||(month===11&&day===1))return "halloween";
-  return "everyday";
+  if(month===10&&day>=25)return "halloween";
+  return month>=4&&month<=9?"rainy":"dry";
 }
 const labels: Record<ThemeKey,string> = {
   everyday:"Learn. Build. Grow.","new-year":"A fresh year of learning","valentines":"A little love for learning","spring":"A fresh season to grow","easter":"A season of fresh beginnings","summer":"Make this summer count","back-to-school":"Welcome to a new learning season","autumn":"Keep growing, one skill at a time","halloween":"A little mystery. A lot of learning.","christmas":"Season's greetings from UTECH","eid":"Eid Mubarak","independence":"Happy Independence Day, Ghana","rainy":"Rainy season. Stay in and learn","dry":"Dry season. Keep your skills warm"
@@ -38,7 +42,7 @@ export default function SeasonalTheme({children}:{children:React.ReactNode}) {
     let saved: string|null=null;
     try{saved=localStorage.getItem("utech-theme");}catch{}
     const selected=saved==="auto"||!saved?getSeason(new Date()):THEME_KEYS.includes(saved as ThemeKey)?saved as ThemeKey:getSeason(new Date());
-    applyTheme(selected);
+    applyTheme(selected, saved==="auto"||!saved?"auto":selected);
     const handle=(event:Event)=>{
       const custom=event as CustomEvent<string>;
       if(custom.detail==="auto"){applyTheme(getSeason(new Date()),"auto");return;}

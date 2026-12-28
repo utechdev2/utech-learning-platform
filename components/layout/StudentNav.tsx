@@ -56,7 +56,8 @@ export default function StudentNav() {
 
       {open && (
         <div id="student-mobile-navigation" className="border-t border-slate-100 bg-white px-4 py-3 md:hidden">
-          <div className="mx-auto flex max-w-7xl flex-col gap-1">\n            <div className="px-2 pb-2"><ThemeSwitcher /></div>
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+            <div className="px-2 pb-2"><ThemeSwitcher /></div>
             {items.map(({ href, label, icon: Icon }) => {
               const active = pathname === href || pathname.startsWith(href + "/");
               return (

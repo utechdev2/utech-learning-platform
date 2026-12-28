@@ -29,10 +29,11 @@ function getSeason(date: Date): Season {
   const year = date.getFullYear();
 
   // Easter styling takes priority over the wider spring theme.
+  const today = new Date(year, date.getMonth(), date.getDate());
   const easter = easterSunday(year);
   const easterStart = new Date(year, easter.getMonth(), easter.getDate() - 5);
   const easterEnd = new Date(year, easter.getMonth(), easter.getDate() + 1);
-  if (date >= easterStart && date <= easterEnd) return "easter";
+  if (today >= easterStart && today <= easterEnd) return "easter";
 
   if ((month === 12 && day >= 27) || (month === 1 && day <= 7)) return "new-year";
   if (month === 12 && day <= 26) return "christmas";

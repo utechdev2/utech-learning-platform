@@ -26,6 +26,16 @@ export type Lab = {
   starterRepoUrl?: string | null;
 };
 
+function safeFallbackCourses(): Course[] {
+  return fallbackCourses.map(course => ({
+    ...course,
+    lessons: course.lessons.map(lesson => ({
+      ...lesson,
+      quiz: { ...lesson.quiz, answer: -1 },
+    })),
+  }));
+}
+
 function mapCourse(row: CourseRow): Course {
   const lessons = (row.lessons ?? [])
     .filter(lesson => lesson.published)
@@ -54,7 +64,7 @@ export async function getCourses(): Promise<Course[]> {
       .order("slug");
     if (!error && data?.length) return (data as unknown as CourseRow[]).map(mapCourse);
   } catch {}
-  return fallbackCourses;
+  return safeFallbackCourses();
 }
 
 export async function getCourseFromDb(slug: string): Promise<Course | undefined> {
@@ -68,7 +78,7 @@ export async function getCourseFromDb(slug: string): Promise<Course | undefined>
       .maybeSingle();
     if (!error && data) return mapCourse(data as unknown as CourseRow);
   } catch {}
-  return fallbackCourses.find(course => course.slug === slug);
+  return safeFallbackCourses().find(course => course.slug === slug);
 }
 
 export async function getLab(courseSlug: string, labSlug: string): Promise<Lab | undefined> {

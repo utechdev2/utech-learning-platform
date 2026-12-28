@@ -205,7 +205,8 @@ export default function Home() {
           <div className="hidden items-center gap-6 text-sm font-semibold text-slate-600 md:flex">
             <Link href="/courses" className="hover:text-[#155eef]">Courses</Link>
             <a href="#about" className="hover:text-[#155eef]">How it works</a>
-            <Link href="/auth/sign-in" className="rounded-lg bg-[#0b1f3a] px-5 py-2.5 text-white hover:bg-[#122d52]">Sign in</Link>\n            <ThemeSwitcher compact />
+            <Link href="/auth/sign-in" className="rounded-lg bg-[#0b1f3a] px-5 py-2.5 text-white hover:bg-[#122d52]">Sign in</Link>
+            <ThemeSwitcher compact />
           </div>
           <MobileHomeNav />
         </div>

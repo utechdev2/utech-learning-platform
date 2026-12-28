@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { BookOpen, LayoutDashboard, Menu, UserCircle, X } from "lucide-react";
+import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 const items = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -17,7 +18,7 @@ export default function StudentNav() {
 
   return (
     <nav aria-label="Student navigation" className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <div className="hidden items-center gap-1 md:flex">
           {items.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || pathname.startsWith(href + "/");
@@ -54,7 +55,7 @@ export default function StudentNav() {
 
       {open && (
         <div id="student-mobile-navigation" className="border-t border-slate-100 bg-white px-4 py-3 md:hidden">
-          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">\n            <div className="px-2 pb-2"><ThemeSwitcher /></div>
             {items.map(({ href, label, icon: Icon }) => {
               const active = pathname === href || pathname.startsWith(href + "/");
               return (

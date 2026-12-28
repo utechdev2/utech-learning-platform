@@ -66,3 +66,159 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Automatic seasonal atmosphere — kept decorative so learning stays the focus. */
+html[data-season] {
+  --season-accent: #155eef;
+  --season-accent-soft: rgba(21, 94, 239, 0.12);
+  --season-glow: rgba(21, 94, 239, 0.08);
+}
+
+html[data-season="christmas"] {
+  --season-accent: #b42335;
+  --season-accent-soft: rgba(180, 35, 53, 0.13);
+  --season-glow: rgba(22, 101, 52, 0.12);
+}
+html[data-season="new-year"] {
+  --season-accent: #c08a2c;
+  --season-accent-soft: rgba(192, 138, 44, 0.15);
+  --season-glow: rgba(28, 42, 74, 0.12);
+}
+html[data-season="valentines"] {
+  --season-accent: #d94676;
+  --season-accent-soft: rgba(217, 70, 118, 0.13);
+  --season-glow: rgba(244, 114, 182, 0.12);
+}
+html[data-season="spring"] {
+  --season-accent: #27845b;
+  --season-accent-soft: rgba(39, 132, 91, 0.12);
+  --season-glow: rgba(134, 239, 172, 0.14);
+}
+html[data-season="easter"] {
+  --season-accent: #8b68bd;
+  --season-accent-soft: rgba(139, 104, 189, 0.13);
+  --season-glow: rgba(250, 204, 120, 0.13);
+}
+html[data-season="summer"] {
+  --season-accent: #d97706;
+  --season-accent-soft: rgba(217, 119, 6, 0.13);
+  --season-glow: rgba(251, 191, 36, 0.14);
+}
+html[data-season="back-to-school"] {
+  --season-accent: #2563a6;
+  --season-accent-soft: rgba(37, 99, 166, 0.13);
+  --season-glow: rgba(234, 179, 8, 0.10);
+}
+html[data-season="autumn"] {
+  --season-accent: #b45309;
+  --season-accent-soft: rgba(180, 83, 9, 0.14);
+  --season-glow: rgba(194, 65, 12, 0.12);
+}
+html[data-season="halloween"] {
+  --season-accent: #ea580c;
+  --season-accent-soft: rgba(234, 88, 12, 0.14);
+  --season-glow: rgba(109, 40, 217, 0.13);
+}
+
+/* A light seasonal texture sits above every route, including dashboards and lessons. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  background-repeat: repeat;
+}
+html[data-season] body::before { opacity: 0.28; }
+html[data-season="christmas"] body::before {
+  opacity: 0.3;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.95) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(183,220,255,.8) 1px, transparent 2px),
+    radial-gradient(ellipse at 90% 8%, rgba(22,101,52,.10), transparent 32%);
+  background-size: 38px 38px, 61px 61px, auto;
+  background-position: 0 0, 19px 17px, center;
+}
+html[data-season="new-year"] body::before {
+  opacity: 0.32;
+  background-image:
+    radial-gradient(circle, rgba(225,178,82,.65) 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 0%, rgba(234,179,8,.12), transparent 42%);
+  background-size: 43px 43px, 67px 67px, auto;
+  background-position: 4px 8px, 27px 31px, center;
+}
+html[data-season="valentines"] body::before {
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(236,72,153,.18) 1.5px, transparent 2px),
+    radial-gradient(ellipse at 90% 8%, rgba(244,114,182,.15), transparent 34%);
+  background-size: 34px 34px, auto;
+}
+html[data-season="spring"] body::before {
+  background-image:
+    radial-gradient(ellipse at 8% 12%, rgba(74,222,128,.16), transparent 30%),
+    radial-gradient(ellipse at 92% 82%, rgba(251,182,206,.14), transparent 32%);
+}
+html[data-season="easter"] body::before {
+  background-image:
+    radial-gradient(circle, rgba(196,181,253,.25) 1.5px, transparent 2px),
+    radial-gradient(ellipse at 90% 10%, rgba(253,224,71,.15), transparent 32%);
+  background-size: 46px 46px, auto;
+}
+html[data-season="summer"] body::before {
+  background-image:
+    radial-gradient(ellipse at 88% 4%, rgba(251,191,36,.2), transparent 34%),
+    radial-gradient(ellipse at 5% 90%, rgba(56,189,248,.12), transparent 34%);
+}
+html[data-season="back-to-school"] body::before {
+  background-image:
+    linear-gradient(rgba(59,130,246,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,.045) 1px, transparent 1px),
+    radial-gradient(ellipse at 90% 0%, rgba(234,179,8,.12), transparent 32%);
+  background-size: 32px 32px, 32px 32px, auto;
+}
+html[data-season="autumn"] body::before {
+  background-image:
+    radial-gradient(ellipse at 10% 12%, rgba(234,88,12,.16), transparent 32%),
+    radial-gradient(ellipse at 92% 88%, rgba(180,83,9,.12), transparent 34%);
+}
+html[data-season="halloween"] body::before {
+  background-image:
+    radial-gradient(circle, rgba(249,115,22,.16) 1.3px, transparent 2px),
+    radial-gradient(ellipse at 90% 8%, rgba(124,58,237,.18), transparent 34%);
+  background-size: 42px 42px, auto;
+}
+
+/* Thin seasonal colour cue, visible without taking space from page content. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--season-accent, #155eef);
+}
+html[data-season] body::after { opacity: 1; }
+html[data-season="christmas"] body::after { background: linear-gradient(90deg, #166534, #f8fafc, #b42335); }
+html[data-season="new-year"] body::after { background: linear-gradient(90deg, #172554, #d4a64d, #f8fafc, #d4a64d); }
+html[data-season="valentines"] body::after { background: linear-gradient(90deg, #fb7185, #f9a8d4, #be185d); }
+html[data-season="spring"] body::after { background: linear-gradient(90deg, #16a34a, #86efac, #f9a8d4); }
+html[data-season="easter"] body::after { background: linear-gradient(90deg, #c4b5fd, #fde68a, #86efac, #f9a8d4); }
+html[data-season="summer"] body::after { background: linear-gradient(90deg, #f59e0b, #fde68a, #38bdf8); }
+html[data-season="back-to-school"] body::after { background: linear-gradient(90deg, #1d4ed8, #60a5fa, #eab308); }
+html[data-season="autumn"] body::after { background: linear-gradient(90deg, #92400e, #ea580c, #fbbf24); }
+html[data-season="halloween"] body::after { background: linear-gradient(90deg, #7e22ce, #f97316, #111827); }
+
+html[data-season] ::selection {
+  background: var(--season-accent-soft);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { transition: none; }
+}

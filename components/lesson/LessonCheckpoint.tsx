@@ -9,14 +9,12 @@ export default function LessonCheckpoint({
   lessonSlug,
   question,
   options,
-  answer,
   nextHref,
 }: {
   courseSlug: string;
   lessonSlug: string;
   question: string;
   options: string[];
-  answer: number;
   nextHref: string;
 }) {
   const [passed, setPassed] = useState(false);
@@ -31,7 +29,6 @@ export default function LessonCheckpoint({
           lessonSlug={lessonSlug}
           question={question}
           options={options}
-          answer={answer}
           onPassed={() => setPassed(true)}
         />
       </section>

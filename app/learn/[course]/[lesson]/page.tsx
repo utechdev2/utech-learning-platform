@@ -94,7 +94,7 @@ export default async function LessonPage({params}:{params:Promise<{course:string
           </section>
         )}
 
-        <LessonCheckpoint courseSlug={course.slug} lessonSlug={lesson.slug} question={lesson.quiz.question} options={lesson.quiz.options} answer={lesson.quiz.answer} nextHref={nextHref} />
+        <LessonCheckpoint courseSlug={course.slug} lessonSlug={lesson.slug} question={lesson.quiz.question} options={lesson.quiz.options} nextHref={nextHref} />
 
         <div className="mt-8 flex items-center justify-between gap-3 border-t border-slate-100 pt-6">
           <Link href={previousHref} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-600 hover:border-blue-200 hover:text-[#155eef]"><ArrowLeft size={16}/> {previousLesson ? "Previous lesson" : "Course overview"}</Link>

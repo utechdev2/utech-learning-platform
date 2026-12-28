@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2, Clock3, FlaskConical, LockKeyhole, ShieldCheck
 import { notFound } from "next/navigation";
 import { getCourseFromDb, getLab } from "@/lib/courses";
 import InteractiveLab from "@/components/labs/InteractiveLab";
+import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 const starters: Record<string, { runtime: "python" | "clangpp" | "sqlite"; code: string }> = {
   "python-function-lab": { runtime: "python", code: "def greet(name):\n    return f\"Hello, {name}! Welcome to UTECH.\"\n\nname = input(\"Enter your name: \")\nprint(greet(name))\n" },
@@ -31,7 +32,7 @@ export default async function LabPage({ params }: { params: Promise<{ course: st
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href={backHref} className="inline-flex items-center gap-2 text-sm font-bold text-[#0b1f3a]"><ArrowLeft size={16} /> Back to lesson</Link>
-          <span className="hidden items-center gap-2 text-xs font-bold text-slate-500 md:flex"><ShieldCheck size={15} /> UTECH sandbox</span>
+          <div className="flex items-center gap-3"><span className="hidden items-center gap-2 text-xs font-bold text-slate-500 md:flex"><ShieldCheck size={15} /> UTECH sandbox</span><ThemeSwitcher compact /></div>
         </div>
       </header>
 

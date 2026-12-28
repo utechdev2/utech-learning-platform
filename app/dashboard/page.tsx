@@ -5,6 +5,7 @@ import SignOutButton from "@/components/auth/SignOutButton";
 import StudentNav from "@/components/layout/StudentNav";
 import { createClient } from "@/lib/supabase/server";
 import { getCourses } from "@/lib/courses";
+import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 export default async function DashboardPage() {
   const supabase = await createClient();

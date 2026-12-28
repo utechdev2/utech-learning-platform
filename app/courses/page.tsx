@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Code2, Network, ShieldCheck, Terminal, LockKeyhole, Sparkles } from "lucide-react";
 import { getCourses } from "@/lib/courses";
+import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 const icons = { "python-programming": Code2, "computer-networking": Network, cybersecurity: ShieldCheck, "linux-essentials": Terminal, "cpp-programming": Code2, "java-programming": Code2, "system-administration": Terminal };
 
@@ -8,7 +9,7 @@ export default async function CoursesPage() {
   const courses = await getCourses();
   return <main className="min-h-screen bg-[#f8fafc]">
     <header className="bg-[#0b1f3a] text-white"><div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 sm:py-12">
-      <Link href="/" className="text-sm font-bold text-blue-200 hover:text-white">← UTECH Learning Hub</Link>
+      <div className="flex items-center justify-between gap-3"><Link href="/" className="text-sm font-bold text-blue-200 hover:text-white">← UTECH Learning Hub</Link><ThemeSwitcher compact /></div>
       <p className="mt-6 text-sm font-extrabold uppercase tracking-[0.2em] text-blue-300">Course catalogue</p>
       <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">Choose what you want to learn.</h1>
       <p className="mt-3 max-w-2xl text-sm leading-6 sm:text-base sm:leading-7 text-slate-300">Structured technology courses designed to move you from concepts to practical skills.</p>
@@ -22,9 +23,9 @@ export default async function CoursesPage() {
         const Icon = icons[course.slug as keyof typeof icons] ?? BookOpenFallback;
         const comingSoon = course.status === "coming_soon";
         const premium = course.accessTier === "premium";
-        return <article key={course.slug} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg sm:rounded-2xl sm:p-5 transition hover:-translate-y-1 hover:shadow-xl">
+        return <article key={course.slug} className="seasonal-course-card rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg sm:rounded-2xl sm:p-5 hover:-translate-y-1 hover:shadow-xl">
           <div className="flex items-start justify-between gap-4">
-            <div className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-lg bg-blue-50 text-[#155eef]"><Icon size={20}/></div>
+            <div className="seasonal-icon flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-lg bg-blue-50 text-[#155eef]"><Icon size={20}/></div>
             <div className="flex flex-wrap justify-end gap-2">
               <span className="rounded-full bg-slate-100 px-2 sm:px-3 py-1 text-[10px] sm:text-xs font-bold text-slate-600">{course.level}</span>
               {comingSoon && <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-extrabold text-amber-700">Coming soon</span>}

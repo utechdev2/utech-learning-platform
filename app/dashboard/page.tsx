@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LayoutDashboard } from "lucide-react";
 import DashboardStats from "@/components/dashboard/DashboardStats";
 import SignOutButton from "@/components/auth/SignOutButton";
+import StudentNav from "@/components/layout/StudentNav";
 import { createClient } from "@/lib/supabase/server";
 import { getCourses } from "@/lib/courses";
 
@@ -28,6 +29,7 @@ export default async function DashboardPage() {
           </div>
         </div>
       </header>
+      <StudentNav />
       <section className="mx-auto max-w-7xl px-6 py-12">
         <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#155eef]">Your learning</p>
         <h1 className="mt-2 text-4xl font-black text-[#0b1f3a]">Keep building your skills.</h1>

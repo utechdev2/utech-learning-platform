@@ -23,7 +23,6 @@ export default function InteractiveLab({ runtime, starterCode, labTitle, labId, 
   const [assessmentOutput, setAssessmentOutput] = useState("");
   const [error, setError] = useState("");
   const [checking, setChecking] = useState(false);
-  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     import("@runno/runtime").then(() => setRuntimeReady(true)).catch(() => setRuntimeReady(false));
@@ -96,25 +95,6 @@ export default function InteractiveLab({ runtime, starterCode, labTitle, labId, 
     }
   }
 
-  async function saveAssessment() {
-    if (!assessment) return;
-    setSaving(true);
-    setError("");
-    try {
-      const response = await fetch("/api/labs/attempt", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ labId, passed: assessment.passed, score: assessment.score }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error ?? "Could not save your lab result.");
-      setAssessmentOutput((current) => `${current}\n\n✓ Result saved to your UTECH learning record.`);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save your result.");
-    } finally {
-      setSaving(false);
-    }
-  }
 
   function resetCode() {
     runnerRef.current?.stop?.();
@@ -185,7 +165,7 @@ export default function InteractiveLab({ runtime, starterCode, labTitle, labId, 
           <div className={`mt-4 rounded-2xl border p-5 ${assessment.passed ? "border-emerald-400/20 bg-emerald-400/10" : "border-amber-400/20 bg-amber-400/10"}`}>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div><p className="text-xs font-black uppercase tracking-[0.16em] text-slate-400">Assessment result</p><p className="mt-1 text-2xl font-black text-white">{assessment.score}/100</p></div>
-              <p className={`text-sm font-black ${assessment.passed ? "text-emerald-300" : "text-amber-300"}`}>{assessment.passed ? "Challenge passed" : "Keep working — some checks failed"}</p>
+              <p className={`text-sm font-black ${assessment.passed ? "text-emerald-300" : "text-amber-300"}`}>{assessment.passed ? "Challenge passed (local preview)" : "Keep working — some checks failed"}</p>
             </div>
             <div className="mt-4 space-y-2">
               {assessment.checks.map((check) => (
@@ -195,7 +175,9 @@ export default function InteractiveLab({ runtime, starterCode, labTitle, labId, 
                 </div>
               ))}
             </div>
-            <button onClick={saveAssessment} disabled={saving} className="mt-5 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-[#07172b] hover:bg-slate-100 disabled:opacity-50">{saving ? "Saving..." : assessment.passed ? "Save passed result" : "Save attempt"}</button>
+            <p className="mt-5 rounded-xl border border-amber-300/20 bg-amber-300/10 p-4 text-xs leading-5 text-amber-100">
+              This result was checked in your browser and is for practice feedback only. It has not been saved as an official course result. Official lab records will be enabled after server-side verification is implemented.
+            </p>
           </div>
         )}
       </div>

@@ -239,3 +239,34 @@ html[data-season] main [class*="rounded-xl"][class*="bg-white"] {
 html[data-season] .seasonal-nav {
   box-shadow:0 8px 28px color-mix(in srgb,var(--season-primary) 8%,transparent);
 }
+
+
+/* Consistent seasonal polish for learning, admin, profile and authentication screens. */
+html[data-season] main[class*="bg-[#f8fafc]"] {
+  background:color-mix(in srgb,var(--season-tint) 28%,#f8fafc)!important;
+}
+html[data-season] main article[class*="rounded-"] {
+  box-shadow:0 12px 30px color-mix(in srgb,var(--season-primary) 7%,transparent);
+  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+html[data-season] main article[class*="rounded-"]:hover {
+  border-color:var(--season-primary);
+}
+html[data-season] main section [class*="rounded-2xl"][class*="border"][class*="bg-white"] {
+  border-color:var(--season-line);
+  box-shadow:0 10px 28px color-mix(in srgb,var(--season-primary) 5%,transparent);
+}
+html[data-season] main input:focus,
+html[data-season] main textarea:focus,
+html[data-season] main select:focus {
+  border-color:var(--season-primary)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--season-primary) 13%,transparent);
+}
+html[data-season] main button[class*="bg-[#155eef]"],
+html[data-season] main a[class*="bg-[#155eef]"] {
+  background:linear-gradient(135deg,var(--season-primary),var(--season-secondary))!important;
+}
+html[data-season] main [class*="border-blue-100"],
+html[data-season] main [class*="border-blue-200"] {
+  border-color:var(--season-line)!important;
+}

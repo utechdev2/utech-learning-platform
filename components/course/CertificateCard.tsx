@@ -3,6 +3,12 @@
 import { useEffect, useState } from "react";
 import { Award, Copy, ExternalLink } from "lucide-react";
 
+type Props = {
+  courseSlug: string;
+  lessonCount: number;
+  labCount: number;
+};
+
 export default function CertificateCard({ courseSlug, lessonCount, labCount }: Props) {
   const [certificateId, setCertificateId] = useState("");
   const [error, setError] = useState("");

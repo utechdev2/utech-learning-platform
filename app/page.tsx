@@ -6,7 +6,7 @@ import { ArrowRight, BookOpen, Code2, Network, ShieldCheck, Terminal, Sparkles }
 import MobileHomeNav from "@/components/layout/MobileHomeNav";
 import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
-type Key = "christmas" | "newyear" | "valentine" | "eid" | "easter" | "independence" | "halloween" | "rainy" | "dry";
+type Key = "christmas" | "newyear" | "valentine" | "eid" | "easter" | "independence" | "halloween" | "rainy" | "dry" | "everyday";
 type Spark = { x: number; y: number; dx: number; dy: number; life: number; col: string };
 const THEMES: Record<Key, string[]> = {
   christmas: ["linear-gradient(160deg,#06251a,#0d4a32 60%,#5c0f17)", "#f6c85f", "#b3202e", "#fdecec", "snow", "🎄 Merry Christmas from UTECH"],
@@ -18,6 +18,7 @@ const THEMES: Record<Key, string[]> = {
   halloween: ["linear-gradient(170deg,#12071f,#3a1456 60%,#6b2a08)", "#ff9f2e", "#b45309", "#fff1dc", "bats", "🎃 Happy Halloween. Debug if you dare"],
   rainy: ["linear-gradient(170deg,#0c1a2b,#2b4a63)", "#8fd8e8", "#0e7490", "#e5f5f9", "rain", "🌧️ Rainy season. Stay in and learn"],
   dry: ["linear-gradient(160deg,#3a1d0c,#9a5a1e)", "#ffd08a", "#a4500f", "#fdf0e0", "dust", "☀️ Dry season. Keep your skills warm"],
+  everyday: ["linear-gradient(150deg,#0b1f3a,#155eef)", "#38bdf8", "#155eef", "#eff6ff", "stars", "Learn. Build. Grow."],
 };
 
 // Dates are approximate; Islamic celebrations should be confirmed against the local moon-sighting announcement.
@@ -109,6 +110,7 @@ const LINES: Record<Key, string> = {
   halloween: "No bug is too scary.",
   rainy: "Perfect weather to learn indoors.",
   dry: "Clear skies, clear goals.",
+  everyday: "Build your next skill, one step at a time.",
 };
 
 function scenery(k: Key) {
@@ -154,7 +156,7 @@ const steps = [
   ["03", "Track your growth", "Your dashboard will keep your courses, progress and achievements in one place."],
 ];
 
-const themeToHomeKey: Record<string, Key> = { christmas:"christmas", "new-year":"newyear", valentines:"valentine", eid:"eid", easter:"easter", independence:"independence", halloween:"halloween", rainy:"rainy", dry:"dry", spring:"rainy", summer:"dry", "back-to-school":"dry", autumn:"dry", everyday:"dry" };
+const themeToHomeKey: Record<string, Key> = { christmas:"christmas", "new-year":"newyear", valentines:"valentine", eid:"eid", easter:"easter", independence:"independence", halloween:"halloween", rainy:"rainy", dry:"dry", spring:"rainy", summer:"dry", "back-to-school":"dry", autumn:"dry", everyday:"everyday" };
 
 export default function Home() {
   const canvas = useRef<HTMLCanvasElement>(null);

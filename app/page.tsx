@@ -50,7 +50,6 @@ function getSeason(d: Date = new Date()): Key {
 function applySeason(key: Key, canvas: HTMLCanvasElement, enabled: boolean) {
   const [bg, accent, main, soft, fx] = THEMES[key];
   const root = document.documentElement;
-  root.dataset.season = key;
   Object.entries({ bg, accent, main, soft }).forEach(([k, v]) => root.style.setProperty(`--s-${k}`, v));
   const c = canvas.getContext("2d");
   if (!c || !enabled || matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
@@ -133,16 +132,6 @@ function nextEvent(now: Date) {
 }
 
 const CSS = `
-html[data-season] .seasonal-hero{background:var(--s-bg)!important}
-html[data-season] .seasonal-highlight{color:var(--s-accent)!important}
-html[data-season] .seasonal-eyebrow{border-color:var(--s-accent)!important;color:#fff!important}
-html[data-season] .seasonal-primary-cta{background:var(--s-accent)!important;color:#111827!important}
-html[data-season] :is(.seasonal-section-kicker,.seasonal-link){color:var(--s-main)!important}
-html[data-season] :is(.seasonal-brand-mark,.seasonal-progress){background:var(--s-main)!important}
-html[data-season] .seasonal-icon{background:var(--s-soft)!important;color:var(--s-main)!important}
-html[data-season] .seasonal-course-card{border-top:4px solid var(--s-main)!important}
-html[data-season] .seasonal-feature-frame{box-shadow:0 0 60px -10px var(--s-accent)!important}
-html[data-season] .seasonal-nav{border-bottom:3px solid var(--s-main)!important}
 html[data-season=christmas] .seasonal-nav::after,html[data-season=newyear] .seasonal-nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:radial-gradient(circle at 12px 8px,#ff4d4d 5px,transparent 7px) 0 0/96px 16px,radial-gradient(circle at 36px 8px,#ffd23f 5px,transparent 7px) 0 0/96px 16px,radial-gradient(circle at 60px 8px,#3ddc84 5px,transparent 7px) 0 0/96px 16px,radial-gradient(circle at 84px 8px,#4db8ff 5px,transparent 7px) 0 0/96px 16px;animation:s-twinkle 1.6s ease-in-out infinite alternate}
 html[data-season=independence] .seasonal-nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px;background:linear-gradient(90deg,#ce2638 33%,#f5cf58 33% 66%,#087a42 66%)}
 @keyframes s-twinkle{to{filter:brightness(.6) drop-shadow(0 0 6px #fff8)}}
@@ -165,6 +154,8 @@ const steps = [
   ["03", "Track your growth", "Your dashboard will keep your courses, progress and achievements in one place."],
 ];
 
+const themeToHomeKey: Record<string, Key> = { christmas:"christmas", "new-year":"newyear", valentines:"valentine", eid:"eid", easter:"easter", independence:"independence", halloween:"halloween", rainy:"rainy", dry:"dry", spring:"rainy", summer:"dry", "back-to-school":"dry", autumn:"dry", everyday:"dry" };
+
 export default function Home() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [season, setSeason] = useState<Key | null>(null);
@@ -173,7 +164,12 @@ export default function Home() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("season");
-    setSeason(q && q in THEMES ? q as Key : getSeason());
+    let preference = "auto";
+    try { preference = localStorage.getItem("utech-theme") || "auto"; } catch {}
+    setSeason(q && q in THEMES ? q as Key : preference === "auto" ? getSeason() : themeToHomeKey[preference] || getSeason());
+    const syncTheme = (event: Event) => { const value = (event as CustomEvent<string>).detail; setSeason(value === "auto" ? getSeason() : themeToHomeKey[value] || getSeason()); };
+    window.addEventListener("utech-theme-applied", syncTheme);
+    return () => window.removeEventListener("utech-theme-applied", syncTheme);
     setNext(nextEvent(new Date()));
     try { setEffects(localStorage.getItem("utech-effects") !== "off"); } catch {}
   }, []);
@@ -182,7 +178,7 @@ export default function Home() {
     if (!season || !canvas.current) return;
     const stop = applySeason(season, canvas.current, effects);
     canvas.current.style.display = effects ? "block" : "none";
-    return () => { stop(); delete document.documentElement.dataset.season; };
+    return () => { stop(); };
   }, [season, effects]);
 
   const toggle = () => {

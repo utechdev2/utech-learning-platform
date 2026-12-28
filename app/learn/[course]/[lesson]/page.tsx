@@ -35,16 +35,16 @@ export default async function LessonPage({params}:{params:Promise<{course:string
         <CourseLessonList courseSlug={course.slug} lessons={course.lessons} currentSlug={lesson.slug}/>
       </aside>
 
-      <article className="min-h-[650px] rounded-2xl border border-slate-200 bg-white p-7 md:p-12">
+      <article className="rounded-xl border border-slate-200 bg-white p-4 sm:rounded-2xl sm:p-6 md:p-9">
         <div className="flex items-center justify-between gap-4">
           <span className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#155eef]">Lesson {index+1}</span>
           <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-500">{Math.round(((index+1)/course.lessons.length)*100)}% through course</span>
         </div>
 
-        <h1 className="mt-4 text-4xl font-black tracking-tight text-[#0b1f3a] md:text-5xl">{lesson.title}</h1>
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">{lesson.summary}</p>
+        <h1 className="mt-3 text-2xl font-black tracking-tight text-[#0b1f3a] sm:text-3xl md:text-4xl">{lesson.title}</h1>
+        <p className="mt-3 max-w-3xl text-sm leading-6 sm:text-base sm:leading-7 text-slate-600">{lesson.summary}</p>
 
-        <section className="mt-10 rounded-2xl border border-blue-100 bg-[#f5f8fc] p-6">
+        <section className="mt-6 rounded-xl border border-blue-100 bg-[#f5f8fc] p-4 sm:mt-8 sm:rounded-2xl sm:p-5">
           <h2 className="text-lg font-extrabold text-[#0b1f3a]">Key concepts</h2>
           <ul className="mt-4 space-y-3">{lesson.points.map(point=><li key={point} className="flex gap-3 leading-7 text-slate-600"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#155eef]"/>{point}</li>)}</ul>
         </section>
@@ -58,7 +58,7 @@ export default async function LessonPage({params}:{params:Promise<{course:string
         </>}
 
         {lessonLabs.length > 0 && (
-          <section className="mt-10 overflow-hidden rounded-3xl border-2 border-blue-100 bg-white shadow-sm">
+          <section className="mt-7 overflow-hidden rounded-2xl border-2 border-blue-100 bg-white shadow-sm">
             <div className="border-b border-blue-100 bg-gradient-to-r from-[#0b1f3a] to-[#123b68] px-6 py-6 text-white md:px-8">
               <div className="flex items-start justify-between gap-5">
                 <div className="flex items-start gap-4">
@@ -75,7 +75,7 @@ export default async function LessonPage({params}:{params:Promise<{course:string
 
             <div className="grid gap-4 p-5 md:p-7 md:grid-cols-2">
               {lessonLabs.map(lab => (
-                <Link key={lab.id} href={`/labs/${course.slug}/${lab.slug}`} className="group flex min-h-[190px] flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/30 hover:shadow-md">
+                <Link key={lab.id} href={`/labs/${course.slug}/${lab.slug}`} className="group flex min-h-0 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/30 hover:shadow-md">
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <h3 className="text-lg font-black text-[#0b1f3a] group-hover:text-[#155eef]">{lab.title}</h3>

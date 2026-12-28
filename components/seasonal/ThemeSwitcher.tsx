@@ -36,7 +36,7 @@ export default function ThemeSwitcher({compact=false}:{compact?:boolean}) {
     setOpen(false);
   };
   return <div className="relative">
-    <button type="button" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-haspopup="menu" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--season-line, #e2e8f0)] bg-white px-3 text-sm font-extrabold text-[#0b1f3a] shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50">
+    <button type="button" onClick={()=>setOpen(v=>!v)} aria-expanded={open} aria-haspopup="menu" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-extrabold text-[#0b1f3a] shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50" style={{ borderColor: "var(--season-line, #e2e8f0)" }}>
       <Palette size={16}/>{compact?"Theme":"Change theme"}<ChevronDown size={14}/>
     </button>
     {open&&<div role="menu" className="absolute right-0 top-full z-[100] mt-2 max-h-[min(70vh,420px)] w-60 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 text-left shadow-2xl">

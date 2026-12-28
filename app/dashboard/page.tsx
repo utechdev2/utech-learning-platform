@@ -5,7 +5,6 @@ import SignOutButton from "@/components/auth/SignOutButton";
 import StudentNav from "@/components/layout/StudentNav";
 import { createClient } from "@/lib/supabase/server";
 import { getCourses } from "@/lib/courses";
-import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -22,7 +21,6 @@ export default async function DashboardPage() {
             <span className="font-black text-[#0b1f3a]">UTECH Learning Hub</span>
           </Link>
           <div className="flex items-center gap-3">
-            <ThemeSwitcher compact />
             <span className="hidden items-center gap-2 text-sm font-bold text-slate-500 md:flex">
               <LayoutDashboard size={17} /> Student Dashboard
             </span>

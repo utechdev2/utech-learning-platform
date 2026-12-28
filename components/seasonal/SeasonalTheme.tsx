@@ -27,11 +27,11 @@ function getSeason(date: Date): ThemeKey {
 const labels: Record<ThemeKey,string> = {
   everyday:"Learn. Build. Grow.","new-year":"A fresh year of learning","valentines":"A little love for learning","spring":"A fresh season to grow","easter":"A season of fresh beginnings","summer":"Make this summer count","back-to-school":"Welcome to a new learning season","autumn":"Keep growing, one skill at a time","halloween":"A little mystery. A lot of learning.","christmas":"Season's greetings from UTECH","eid":"Eid Mubarak","independence":"Happy Independence Day, Ghana","rainy":"Rainy season. Stay in and learn","dry":"Dry season. Keep your skills warm"
 };
-function applyTheme(theme: ThemeKey) {
+function applyTheme(theme: ThemeKey, preference: string = theme) {
   const root=document.documentElement;
   root.dataset.season=theme==="everyday"?"everyday":theme;
   root.dataset.seasonLabel=labels[theme];
-  window.dispatchEvent(new CustomEvent("utech-theme-applied",{detail:theme}));
+  window.dispatchEvent(new CustomEvent("utech-theme-applied",{detail:preference}));
 }
 export default function SeasonalTheme({children}:{children:React.ReactNode}) {
   useEffect(()=>{
@@ -41,7 +41,7 @@ export default function SeasonalTheme({children}:{children:React.ReactNode}) {
     applyTheme(selected);
     const handle=(event:Event)=>{
       const custom=event as CustomEvent<string>;
-      if(custom.detail==="auto"){applyTheme(getSeason(new Date()));return;}
+      if(custom.detail==="auto"){applyTheme(getSeason(new Date()),"auto");return;}
       if(THEME_KEYS.includes(custom.detail as ThemeKey))applyTheme(custom.detail as ThemeKey);
     };
     window.addEventListener("utech-theme-change",handle);

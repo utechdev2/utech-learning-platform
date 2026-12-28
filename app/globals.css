@@ -179,3 +179,63 @@ html[data-season="halloween"] .seasonal-hero::before { background-image:radial-g
 @media (prefers-reduced-motion:reduce) {
   .seasonal-course-card,.seasonal-hero,.seasonal-feature-frame { transition:none!important; }
 }
+
+
+/* Extended theme palettes and shared page-level art direction. */
+html[data-season="eid"] {
+  --season-primary:#0f8b79; --season-secondary:#e9c46a; --season-tint:#e8f7f3;
+  --season-hero:#092b3b; --season-glow-a:rgba(15,139,121,.42); --season-glow-b:rgba(233,196,106,.28);
+  --season-line:rgba(15,139,121,.22); --season-button:#fff5d9; --season-button-ink:#123b3c;
+}
+html[data-season="independence"] {
+  --season-primary:#087a42; --season-secondary:#d6ad35; --season-tint:#eaf7ef;
+  --season-hero:#102b25; --season-glow-a:rgba(8,122,66,.4); --season-glow-b:rgba(214,173,53,.28);
+  --season-line:rgba(8,122,66,.22); --season-button:#fff7dc; --season-button-ink:#17372a;
+}
+html[data-season="rainy"] {
+  --season-primary:#0e7490; --season-secondary:#8fd8e8; --season-tint:#e5f5f9;
+  --season-hero:#102a3c; --season-glow-a:rgba(14,116,144,.42); --season-glow-b:rgba(143,216,232,.26);
+  --season-line:rgba(14,116,144,.2); --season-button:#e8faff; --season-button-ink:#123448;
+}
+html[data-season="dry"] {
+  --season-primary:#a4500f; --season-secondary:#ffd08a; --season-tint:#fdf0e0;
+  --season-hero:#3a1d0c; --season-glow-a:rgba(164,80,15,.38); --season-glow-b:rgba(255,208,138,.24);
+  --season-line:rgba(164,80,15,.2); --season-button:#fff2df; --season-button-ink:#422719;
+}
+html[data-season="everyday"] {
+  --season-primary:#155eef; --season-secondary:#38bdf8; --season-tint:#eff6ff;
+  --season-hero:#0b1f3a; --season-glow-a:rgba(56,189,248,.24); --season-glow-b:rgba(21,94,239,.22);
+  --season-line:rgba(21,94,239,.18); --season-button:#ffffff; --season-button-ink:#0b1f3a;
+}
+
+/* Carry the selected identity beyond the homepage without changing page layouts. */
+html[data-season] main > header[class*="bg-[#0b1f3a]"] {
+  background:
+    radial-gradient(ellipse at 85% 12%,var(--season-glow-a),transparent 38%),
+    radial-gradient(ellipse at 12% 100%,var(--season-glow-b),transparent 42%),
+    var(--season-hero)!important;
+}
+html[data-season] main article[class*="border"],
+html[data-season] main section > div > [class*="rounded-"][class*="border"] {
+  border-color:var(--season-line);
+}
+html[data-season] main [class*="bg-blue-50"] {
+  background-color:var(--season-tint)!important;
+}
+html[data-season] main [class*="text-[#155eef]"] {
+  color:var(--season-primary)!important;
+}
+html[data-season] main [class*="bg-[#155eef]"] {
+  background:linear-gradient(135deg,var(--season-primary),var(--season-secondary))!important;
+}
+html[data-season] main a[class*="bg-[#0b1f3a]"],
+html[data-season] main button[class*="bg-[#0b1f3a]"] {
+  background:linear-gradient(135deg,var(--season-hero),color-mix(in srgb,var(--season-hero) 72%,var(--season-primary)))!important;
+}
+html[data-season] main [class*="rounded-2xl"][class*="bg-white"],
+html[data-season] main [class*="rounded-xl"][class*="bg-white"] {
+  border-color:var(--season-line);
+}
+html[data-season] .seasonal-nav {
+  box-shadow:0 8px 28px color-mix(in srgb,var(--season-primary) 8%,transparent);
+}

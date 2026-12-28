@@ -68,175 +68,114 @@ a {
 }
 
 
-/* Automatic seasonal atmosphere — kept decorative so learning stays the focus. */
-html[data-season] {
-  --season-accent: #155eef;
-  --season-accent-soft: rgba(21, 94, 239, 0.12);
-  --season-glow: rgba(21, 94, 239, 0.08);
-}
 
+/* Seasonal art direction: full visual identity, not a decorative screen overlay. */
+html[data-season] {
+  --season-primary: #155eef;
+  --season-secondary: #38bdf8;
+  --season-tint: #eff6ff;
+  --season-ink: #10233f;
+  --season-hero: #0b1f3a;
+  --season-glow-a: rgba(56,189,248,.24);
+  --season-glow-b: rgba(21,94,239,.22);
+  --season-line: rgba(21,94,239,.18);
+  --season-button: #ffffff;
+  --season-button-ink: #0b1f3a;
+}
 html[data-season="christmas"] {
-  --season-accent: #b42335;
-  --season-accent-soft: rgba(180, 35, 53, 0.13);
-  --season-glow: rgba(22, 101, 52, 0.12);
+  --season-primary:#c33245; --season-secondary:#1e8b59; --season-tint:#fff1f2;
+  --season-hero:#102d28; --season-glow-a:rgba(30,139,89,.42); --season-glow-b:rgba(195,50,69,.34);
+  --season-line:rgba(195,50,69,.22); --season-button:#fff8ed; --season-button-ink:#17372e;
 }
 html[data-season="new-year"] {
-  --season-accent: #c08a2c;
-  --season-accent-soft: rgba(192, 138, 44, 0.15);
-  --season-glow: rgba(28, 42, 74, 0.12);
+  --season-primary:#d6ad63; --season-secondary:#f4e5bd; --season-tint:#fbf6eb;
+  --season-hero:#101a35; --season-glow-a:rgba(214,173,99,.35); --season-glow-b:rgba(79,100,155,.30);
+  --season-line:rgba(194,157,91,.28); --season-button:#f6e7c5; --season-button-ink:#17213b;
 }
 html[data-season="valentines"] {
-  --season-accent: #d94676;
-  --season-accent-soft: rgba(217, 70, 118, 0.13);
-  --season-glow: rgba(244, 114, 182, 0.12);
+  --season-primary:#d94b83; --season-secondary:#f5a6c5; --season-tint:#fff1f6;
+  --season-hero:#39172e; --season-glow-a:rgba(217,75,131,.4); --season-glow-b:rgba(245,166,197,.25);
+  --season-line:rgba(217,75,131,.2); --season-button:#fff1f6; --season-button-ink:#481c37;
 }
-html[data-season="spring"] {
-  --season-accent: #27845b;
-  --season-accent-soft: rgba(39, 132, 91, 0.12);
-  --season-glow: rgba(134, 239, 172, 0.14);
+html[data-season="spring"], html[data-season="easter"] {
+  --season-primary:#27845b; --season-secondary:#e7b8ce; --season-tint:#effaf3;
+  --season-hero:#153b31; --season-glow-a:rgba(89,190,132,.35); --season-glow-b:rgba(231,184,206,.3);
+  --season-line:rgba(39,132,91,.18); --season-button:#f5fff7; --season-button-ink:#173c31;
 }
 html[data-season="easter"] {
-  --season-accent: #8b68bd;
-  --season-accent-soft: rgba(139, 104, 189, 0.13);
-  --season-glow: rgba(250, 204, 120, 0.13);
+  --season-primary:#8664bd; --season-secondary:#f2cf77; --season-tint:#f8f3ff;
+  --season-hero:#282345; --season-glow-a:rgba(167,139,250,.34); --season-glow-b:rgba(242,207,119,.28);
+  --season-line:rgba(134,100,189,.2); --season-button:#fff9e9; --season-button-ink:#30264a;
 }
 html[data-season="summer"] {
-  --season-accent: #d97706;
-  --season-accent-soft: rgba(217, 119, 6, 0.13);
-  --season-glow: rgba(251, 191, 36, 0.14);
+  --season-primary:#d97706; --season-secondary:#4bb9d4; --season-tint:#fff8e9;
+  --season-hero:#12344a; --season-glow-a:rgba(249,177,61,.38); --season-glow-b:rgba(75,185,212,.28);
+  --season-line:rgba(217,119,6,.2); --season-button:#fff7e7; --season-button-ink:#17374a;
 }
 html[data-season="back-to-school"] {
-  --season-accent: #2563a6;
-  --season-accent-soft: rgba(37, 99, 166, 0.13);
-  --season-glow: rgba(234, 179, 8, 0.10);
+  --season-primary:#2563a6; --season-secondary:#e3ad36; --season-tint:#eff6ff;
+  --season-hero:#142c4a; --season-glow-a:rgba(59,130,246,.35); --season-glow-b:rgba(227,173,54,.27);
+  --season-line:rgba(37,99,166,.2); --season-button:#fff8e6; --season-button-ink:#17304e;
 }
 html[data-season="autumn"] {
-  --season-accent: #b45309;
-  --season-accent-soft: rgba(180, 83, 9, 0.14);
-  --season-glow: rgba(194, 65, 12, 0.12);
+  --season-primary:#b45309; --season-secondary:#e5a044; --season-tint:#fff7ed;
+  --season-hero:#39251b; --season-glow-a:rgba(180,83,9,.4); --season-glow-b:rgba(229,160,68,.26);
+  --season-line:rgba(180,83,9,.2); --season-button:#fff3df; --season-button-ink:#422719;
 }
 html[data-season="halloween"] {
-  --season-accent: #ea580c;
-  --season-accent-soft: rgba(234, 88, 12, 0.14);
-  --season-glow: rgba(109, 40, 217, 0.13);
+  --season-primary:#ea701c; --season-secondary:#9a72d5; --season-tint:#f7f1ff;
+  --season-hero:#1b1730; --season-glow-a:rgba(234,112,28,.35); --season-glow-b:rgba(154,114,213,.32);
+  --season-line:rgba(154,114,213,.22); --season-button:#fff1df; --season-button-ink:#241a35;
 }
 
-/* A light seasonal texture sits above every route, including dashboards and lessons. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 500ms ease;
-  background-repeat: repeat;
+/* Hero becomes the seasonal centrepiece while keeping the content readable. */
+.seasonal-hero {
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 82% 18%,var(--season-glow-a),transparent 34%),
+    radial-gradient(ellipse at 18% 92%,var(--season-glow-b),transparent 38%),
+    var(--season-hero) !important;
 }
-html[data-season] body::before { opacity: 0.28; }
-html[data-season="christmas"] body::before {
-  opacity: 0.3;
-  background-image:
-    radial-gradient(circle, rgba(255,255,255,.95) 1px, transparent 1.8px),
-    radial-gradient(circle, rgba(183,220,255,.8) 1px, transparent 2px),
-    radial-gradient(ellipse at 90% 8%, rgba(22,101,52,.10), transparent 32%);
-  background-size: 38px 38px, 61px 61px, auto;
-  background-position: 0 0, 19px 17px, center;
+.seasonal-hero::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.48;
+  background-image:radial-gradient(rgba(255,255,255,.22) .8px,transparent .8px);
+  background-size:26px 26px;
+  mask-image:linear-gradient(110deg,transparent 5%,#000 55%,transparent 100%);
 }
-html[data-season="new-year"] body::before {
-  opacity: 0.32;
-  background-image:
-    radial-gradient(circle, rgba(225,178,82,.65) 1.2px, transparent 2px),
-    radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 2px),
-    radial-gradient(ellipse at 50% 0%, rgba(234,179,8,.12), transparent 42%);
-  background-size: 43px 43px, 67px 67px, auto;
-  background-position: 4px 8px, 27px 31px, center;
+.seasonal-hero::after {
+  content:""; position:absolute; width:390px; height:390px; right:-100px; top:-180px;
+  border:1px solid rgba(255,255,255,.13); border-radius:50%; z-index:-1;
+  box-shadow:0 0 0 34px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02);
 }
-html[data-season="valentines"] body::before {
-  background-image:
-    radial-gradient(circle at 12px 12px, rgba(236,72,153,.18) 1.5px, transparent 2px),
-    radial-gradient(ellipse at 90% 8%, rgba(244,114,182,.15), transparent 34%);
-  background-size: 34px 34px, auto;
+.seasonal-nav { border-color:var(--season-line)!important; }
+.seasonal-nav .seasonal-brand-mark { background:linear-gradient(145deg,var(--season-primary),var(--season-secondary))!important; }
+.seasonal-hero .seasonal-eyebrow { border-color:var(--season-line)!important; background:rgba(255,255,255,.09)!important; }
+.seasonal-hero .seasonal-highlight { color:var(--season-secondary)!important; }
+.seasonal-hero .seasonal-primary-cta { background:var(--season-button)!important; color:var(--season-button-ink)!important; }
+.seasonal-hero .seasonal-secondary-cta { border-color:rgba(255,255,255,.3)!important; }
+.seasonal-feature-frame {
+  position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.22)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.055))!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.24)!important;
 }
-html[data-season="spring"] body::before {
-  background-image:
-    radial-gradient(ellipse at 8% 12%, rgba(74,222,128,.16), transparent 30%),
-    radial-gradient(ellipse at 92% 82%, rgba(251,182,206,.14), transparent 32%);
+.seasonal-feature-frame::before {
+  content:""; position:absolute; width:210px; height:210px; right:-80px; top:-90px;
+  border-radius:50%; background:var(--season-glow-a); filter:blur(5px); pointer-events:none;
 }
-html[data-season="easter"] body::before {
-  background-image:
-    radial-gradient(circle, rgba(196,181,253,.25) 1.5px, transparent 2px),
-    radial-gradient(ellipse at 90% 10%, rgba(253,224,71,.15), transparent 32%);
-  background-size: 46px 46px, auto;
+.seasonal-feature-frame .seasonal-progress { background:linear-gradient(90deg,var(--season-primary),var(--season-secondary))!important; }
+.seasonal-course-card { border-color:var(--season-line)!important; }
+.seasonal-course-card:hover { border-color:var(--season-primary)!important; box-shadow:0 18px 42px color-mix(in srgb,var(--season-primary) 12%,transparent)!important; }
+.seasonal-course-card .seasonal-icon { background:var(--season-tint)!important; color:var(--season-primary)!important; }
+.seasonal-link { color:var(--season-primary)!important; }
+.seasonal-section-kicker { color:var(--season-primary)!important; }
+html[data-season] body::after {
+  content:""; position:fixed; inset:0 0 auto; height:3px; z-index:80; pointer-events:none;
+  background:linear-gradient(90deg,var(--season-primary),var(--season-secondary),var(--season-primary));
 }
-html[data-season="summer"] body::before {
-  background-image:
-    radial-gradient(ellipse at 88% 4%, rgba(251,191,36,.2), transparent 34%),
-    radial-gradient(ellipse at 5% 90%, rgba(56,189,248,.12), transparent 34%);
-}
-html[data-season="back-to-school"] body::before {
-  background-image:
-    linear-gradient(rgba(59,130,246,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59,130,246,.045) 1px, transparent 1px),
-    radial-gradient(ellipse at 90% 0%, rgba(234,179,8,.12), transparent 32%);
-  background-size: 32px 32px, 32px 32px, auto;
-}
-html[data-season="autumn"] body::before {
-  background-image:
-    radial-gradient(ellipse at 10% 12%, rgba(234,88,12,.16), transparent 32%),
-    radial-gradient(ellipse at 92% 88%, rgba(180,83,9,.12), transparent 34%);
-}
-html[data-season="halloween"] body::before {
-  background-image:
-    radial-gradient(circle, rgba(249,115,22,.16) 1.3px, transparent 2px),
-    radial-gradient(ellipse at 90% 8%, rgba(124,58,237,.18), transparent 34%);
-  background-size: 42px 42px, auto;
-}
-
-/* Thin seasonal colour cue, visible without taking space from page content. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: 3px;
-  z-index: 80;
-  pointer-events: none;
-  opacity: 0;
-  background: var(--season-accent, #155eef);
-}
-html[data-season] body::after { opacity: 1; }
-html[data-season="christmas"] body::after { background: linear-gradient(90deg, #166534, #f8fafc, #b42335); }
-html[data-season="new-year"] body::after { background: linear-gradient(90deg, #172554, #d4a64d, #f8fafc, #d4a64d); }
-html[data-season="valentines"] body::after { background: linear-gradient(90deg, #fb7185, #f9a8d4, #be185d); }
-html[data-season="spring"] body::after { background: linear-gradient(90deg, #16a34a, #86efac, #f9a8d4); }
-html[data-season="easter"] body::after { background: linear-gradient(90deg, #c4b5fd, #fde68a, #86efac, #f9a8d4); }
-html[data-season="summer"] body::after { background: linear-gradient(90deg, #f59e0b, #fde68a, #38bdf8); }
-html[data-season="back-to-school"] body::after { background: linear-gradient(90deg, #1d4ed8, #60a5fa, #eab308); }
-html[data-season="autumn"] body::after { background: linear-gradient(90deg, #92400e, #ea580c, #fbbf24); }
-html[data-season="halloween"] body::after { background: linear-gradient(90deg, #7e22ce, #f97316, #111827); }
-
-html[data-season] ::selection {
-  background: var(--season-accent-soft);
-  color: var(--ink);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::before { transition: none; }
-}
-
-
-/* Let the seasonal palette gently reach the shared UI components too. */
-html[data-season] .bg-white {
-  background-color: color-mix(in srgb, #ffffff 97%, var(--season-accent) 3%) !important;
-}
-html[data-season] .border-slate-200 {
-  border-color: color-mix(in srgb, #e2e8f0 82%, var(--season-accent) 18%) !important;
-}
-html[data-season] [class~="text-[#155eef]"] {
-  color: var(--season-accent) !important;
-}
-html[data-season] [class~="bg-[#155eef]"] {
-  background-color: var(--season-accent) !important;
-}
-html[data-season] [class~="bg-blue-50"] {
-  background-color: color-mix(in srgb, #eff6ff 88%, var(--season-accent) 12%) !important;
+html[data-season="christmas"] .seasonal-hero::before { background-image:radial-gradient(rgba(255,255,255,.7) 1px,transparent 1.5px); background-size:38px 38px; }
+html[data-season="new-year"] .seasonal-hero::before { background-image:radial-gradient(rgba(246,220,164,.8) 1.2px,transparent 1.8px),linear-gradient(115deg,transparent 45%,rgba(255,255,255,.06) 45.2%,transparent 45.5%); background-size:47px 47px,100% 100%; }
+html[data-season="valentines"] .seasonal-hero::before { background-image:radial-gradient(ellipse,rgba(255,190,216,.2) 0 1px,transparent 2px); background-size:35px 35px; }
+html[data-season="halloween"] .seasonal-hero::before { background-image:radial-gradient(rgba(251,146,60,.38) 1px,transparent 2px); background-size:42px 42px; }
+@media (prefers-reduced-motion:reduce) {
+  .seasonal-course-card,.seasonal-hero,.seasonal-feature-frame { transition:none!important; }
 }

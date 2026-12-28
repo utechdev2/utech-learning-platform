@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Users, BookOpen, Award, BarChart3, ShieldCheck, ArrowRight } from "lucide-react";
 import { courses } from "@/data/courses";
 import { createClient } from "@/lib/supabase/server";
+import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 export default async function AdminPage() {
   const supabase = await createClient();
@@ -32,7 +33,7 @@ export default async function AdminPage() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
           <Link href="/" className="font-black text-[#0b1f3a]">UTECH Learning Hub</Link>
-          <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-xs font-extrabold text-[#155eef]"><ShieldCheck size={15}/> {profile.role}</span>
+          <div className="flex items-center gap-3"><ThemeSwitcher compact /><span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-xs font-extrabold text-[#155eef]"><ShieldCheck size={15}/> {profile.role}</span></div>
         </div>
       </header>
       <section className="mx-auto max-w-7xl px-6 py-12">

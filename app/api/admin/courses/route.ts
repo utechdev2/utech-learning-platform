@@ -30,7 +30,21 @@ export async function POST(request: Request) {
 export async function GET() {
   const { supabase, userId, role } = await staff();
   if (!userId || !["admin","instructor"].includes(role ?? "")) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  const { data, error } = await supabase.from("courses").select("id,slug,title,description,level,duration,published,lessons(id,slug,title,summary,content,points,quiz_question,quiz_options,quiz_answer,position,published)").order("slug");
+  const { data, error } = await supabase.from("courses").select("id,slug,title,description,level,duration,published,lessons(id,slug,title,summary,content,points,quiz_question,quiz_options,position,published)").order("slug");
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-  return NextResponse.json({ courses: data });
+
+  const { data: answers, error: answerError } = await supabase.rpc("get_course_lesson_quiz_answers", {
+    p_course_ids: (data ?? []).map(course => course.id),
+  });
+  if (answerError) return NextResponse.json({ error: "Unable to load lesson editor data." }, { status: 500 });
+
+  const answerByLesson = new Map((answers ?? []).map((item: { lesson_id: string; quiz_answer: number }) => [item.lesson_id, item.quiz_answer]));
+  const coursesWithAnswers = (data ?? []).map(course => ({
+    ...course,
+    lessons: (course.lessons ?? []).map(lesson => ({
+      ...lesson,
+      quiz_answer: answerByLesson.get(lesson.id) ?? 0,
+    })),
+  }));
+  return NextResponse.json({ courses: coursesWithAnswers });
 }

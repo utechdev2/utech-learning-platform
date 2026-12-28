@@ -9,29 +9,26 @@ export default function LessonCheckpoint({
   lessonSlug,
   question,
   options,
-  answer,
   nextHref,
 }: {
   courseSlug: string;
   lessonSlug: string;
   question: string;
   options: string[];
-  answer: number;
   nextHref: string;
 }) {
   const [passed, setPassed] = useState(false);
 
   return (
     <>
-      <section className="mt-8 rounded-2xl border border-slate-200 p-6">
+      <section className="mt-6 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:mt-8 sm:rounded-2xl sm:p-5">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">Checkpoint quiz</p>
-        <h2 className="mt-2 text-xl font-black text-[#0b1f3a]">{question}</h2>
+        <h2 className="mt-1.5 text-base font-black sm:text-lg text-[#0b1f3a]">{question}</h2>
         <Quiz
           courseSlug={courseSlug}
           lessonSlug={lessonSlug}
           question={question}
           options={options}
-          answer={answer}
           onPassed={() => setPassed(true)}
         />
       </section>

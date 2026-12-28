@@ -7,7 +7,7 @@ type CourseRow = {
 };
 type LessonRow = {
   id: string; slug: string; title: string; summary: string; points: string[]; quiz_question: string;
-  quiz_options: string[]; quiz_answer: number; position: number; published: boolean; content?: string;
+  quiz_options: string[]; position: number; published: boolean; content?: string;
   access_tier?: "free" | "premium";
 };
 
@@ -26,6 +26,16 @@ export type Lab = {
   starterRepoUrl?: string | null;
 };
 
+function safeFallbackCourses(): Course[] {
+  return fallbackCourses.map(course => ({
+    ...course,
+    lessons: course.lessons.map(lesson => ({
+      ...lesson,
+      quiz: { ...lesson.quiz, answer: -1 },
+    })),
+  }));
+}
+
 function mapCourse(row: CourseRow): Course {
   const lessons = (row.lessons ?? [])
     .filter(lesson => lesson.published)
@@ -34,7 +44,7 @@ function mapCourse(row: CourseRow): Course {
       slug: lesson.slug, title: lesson.title, summary: lesson.summary, content: lesson.content ?? "",
       points: lesson.points ?? [], accessTier: lesson.access_tier ?? "free",
       quiz: {
-        question: lesson.quiz_question, options: lesson.quiz_options ?? [], answer: lesson.quiz_answer,
+        question: lesson.quiz_question, options: lesson.quiz_options ?? [], answer: -1,
       },
     }));
   return {
@@ -49,12 +59,12 @@ export async function getCourses(): Promise<Course[]> {
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("courses")
-      .select("id,slug,title,description,level,duration,published,status,access_tier,lessons(id,slug,title,summary,content,points,quiz_question,quiz_options,quiz_answer,position,published,access_tier)")
+      .select("id,slug,title,description,level,duration,published,status,access_tier,lessons(id,slug,title,summary,content,points,quiz_question,quiz_options,position,published,access_tier)")
       .eq("published", true)
       .order("slug");
     if (!error && data?.length) return (data as unknown as CourseRow[]).map(mapCourse);
   } catch {}
-  return fallbackCourses;
+  return safeFallbackCourses();
 }
 
 export async function getCourseFromDb(slug: string): Promise<Course | undefined> {
@@ -62,13 +72,13 @@ export async function getCourseFromDb(slug: string): Promise<Course | undefined>
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("courses")
-      .select("id,slug,title,description,level,duration,published,status,access_tier,lessons(id,slug,title,summary,content,points,quiz_question,quiz_options,quiz_answer,position,published,access_tier)")
+      .select("id,slug,title,description,level,duration,published,status,access_tier,lessons(id,slug,title,summary,content,points,quiz_question,quiz_options,position,published,access_tier)")
       .eq("slug", slug)
       .eq("published", true)
       .maybeSingle();
     if (!error && data) return mapCourse(data as unknown as CourseRow);
   } catch {}
-  return fallbackCourses.find(course => course.slug === slug);
+  return safeFallbackCourses().find(course => course.slug === slug);
 }
 
 export async function getLab(courseSlug: string, labSlug: string): Promise<Lab | undefined> {

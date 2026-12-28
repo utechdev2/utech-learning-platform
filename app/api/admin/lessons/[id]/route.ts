@@ -24,9 +24,11 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   if (body.position !== undefined) updates.position = Number(body.position);
   if (body.published !== undefined) updates.published = Boolean(body.published);
   updates.updated_at = new Date().toISOString();
-  const { data, error } = await supabase.from("lessons").update(updates).eq("id", id).select("id,slug,title,summary,content,points,quiz_question,quiz_options,quiz_answer,position,published").single();
+  const { data, error } = await supabase.from("lessons").update(updates).eq("id", id).select("id,slug,title,summary,content,points,quiz_question,quiz_options,position,published").single();
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-  return NextResponse.json({ lesson: data });
+  const { data: quizAnswer, error: answerError } = await supabase.rpc("get_lesson_quiz_answer", { p_lesson_id: id });
+  if (answerError) return NextResponse.json({ error: "Lesson saved, but its editor data could not be loaded." }, { status: 500 });
+  return NextResponse.json({ lesson: { ...data, quiz_answer: quizAnswer } });
 }
 
 export async function DELETE(_: Request, { params }: { params: Promise<{ id: string }> }) {

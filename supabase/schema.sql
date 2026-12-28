@@ -51,6 +51,10 @@ create policy "Users can read own profile" on public.profiles for select using (
 create policy "Users can update own profile" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
 create policy "Admins can read profiles" on public.profiles for select to authenticated using (private.is_admin());
 
+-- A profile owner may edit presentation fields, never authorization fields.
+revoke update on table public.profiles from public, anon, authenticated;
+grant update (full_name, avatar_url) on table public.profiles to authenticated;
+
 create policy "Users can manage own lesson progress" on public.lesson_progress
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 

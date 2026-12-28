@@ -7,7 +7,7 @@ type CourseRow = {
 };
 type LessonRow = {
   id: string; slug: string; title: string; summary: string; points: string[]; quiz_question: string;
-  quiz_options: string[]; quiz_answer: number; position: number; published: boolean; content?: string;
+  quiz_options: string[]; position: number; published: boolean; content?: string;
   access_tier?: "free" | "premium";
 };
 
@@ -34,7 +34,7 @@ function mapCourse(row: CourseRow): Course {
       slug: lesson.slug, title: lesson.title, summary: lesson.summary, content: lesson.content ?? "",
       points: lesson.points ?? [], accessTier: lesson.access_tier ?? "free",
       quiz: {
-        question: lesson.quiz_question, options: lesson.quiz_options ?? [], answer: lesson.quiz_answer,
+        question: lesson.quiz_question, options: lesson.quiz_options ?? [], answer: -1,
       },
     }));
   return {
@@ -49,7 +49,7 @@ export async function getCourses(): Promise<Course[]> {
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("courses")
-      .select("id,slug,title,description,level,duration,published,status,access_tier,lessons(id,slug,title,summary,content,points,quiz_question,quiz_options,quiz_answer,position,published,access_tier)")
+      .select("id,slug,title,description,level,duration,published,status,access_tier,lessons(id,slug,title,summary,content,points,quiz_question,quiz_options,position,published,access_tier)")
       .eq("published", true)
       .order("slug");
     if (!error && data?.length) return (data as unknown as CourseRow[]).map(mapCourse);
@@ -62,7 +62,7 @@ export async function getCourseFromDb(slug: string): Promise<Course | undefined>
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("courses")
-      .select("id,slug,title,description,level,duration,published,status,access_tier,lessons(id,slug,title,summary,content,points,quiz_question,quiz_options,quiz_answer,position,published,access_tier)")
+      .select("id,slug,title,description,level,duration,published,status,access_tier,lessons(id,slug,title,summary,content,points,quiz_question,quiz_options,position,published,access_tier)")
       .eq("slug", slug)
       .eq("published", true)
       .maybeSingle();

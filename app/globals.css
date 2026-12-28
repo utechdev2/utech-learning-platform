@@ -222,3 +222,21 @@ html[data-season] ::selection {
 @media (prefers-reduced-motion: reduce) {
   body::before { transition: none; }
 }
+
+
+/* Let the seasonal palette gently reach the shared UI components too. */
+html[data-season] .bg-white {
+  background-color: color-mix(in srgb, #ffffff 97%, var(--season-accent) 3%) !important;
+}
+html[data-season] .border-slate-200 {
+  border-color: color-mix(in srgb, #e2e8f0 82%, var(--season-accent) 18%) !important;
+}
+html[data-season] [class~="text-[#155eef]"] {
+  color: var(--season-accent) !important;
+}
+html[data-season] [class~="bg-[#155eef]"] {
+  background-color: var(--season-accent) !important;
+}
+html[data-season] [class~="bg-blue-50"] {
+  background-color: color-mix(in srgb, #eff6ff 88%, var(--season-accent) 12%) !important;
+}

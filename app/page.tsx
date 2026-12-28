@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, BookOpen, Code2, Network, ShieldCheck, Terminal, Sparkles } from "lucide-react";
 import MobileHomeNav from "@/components/layout/MobileHomeNav";
+import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 type Key = "christmas" | "newyear" | "valentine" | "eid" | "easter" | "independence" | "halloween" | "rainy" | "dry";
 type Spark = { x: number; y: number; dx: number; dy: number; life: number; col: string };
@@ -205,10 +206,10 @@ export default function Home() {
             <div className="seasonal-brand-mark flex h-10 w-10 items-center justify-center rounded-xl bg-[#0b1f3a] text-sm font-black text-white">U</div>
             <div><p className="text-base font-extrabold tracking-tight text-[#0b1f3a]">UTECH</p><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">Learning Hub</p></div>
           </Link>
-          <div className="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
+          <div className="hidden items-center gap-6 text-sm font-semibold text-slate-600 md:flex">
             <Link href="/courses" className="hover:text-[#155eef]">Courses</Link>
             <a href="#about" className="hover:text-[#155eef]">How it works</a>
-            <Link href="/auth/sign-in" className="rounded-lg bg-[#0b1f3a] px-5 py-2.5 text-white hover:bg-[#122d52]">Sign in</Link>
+            <Link href="/auth/sign-in" className="rounded-lg bg-[#0b1f3a] px-5 py-2.5 text-white hover:bg-[#122d52]">Sign in</Link>\n            <ThemeSwitcher compact />
           </div>
           <MobileHomeNav />
         </div>

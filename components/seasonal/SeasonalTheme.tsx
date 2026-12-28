@@ -2,74 +2,50 @@
 
 import { useEffect } from "react";
 
-type Season = "new-year" | "valentines" | "spring" | "easter" | "summer" | "back-to-school" | "autumn" | "halloween" | "christmas" | "everyday";
+export type ThemeKey = "everyday" | "new-year" | "valentines" | "spring" | "easter" | "summer" | "back-to-school" | "autumn" | "halloween" | "christmas" | "eid" | "independence" | "rainy" | "dry";
+const THEME_KEYS: ThemeKey[] = ["everyday","new-year","valentines","spring","easter","summer","back-to-school","autumn","halloween","christmas","eid","independence","rainy","dry"];
 
 function easterSunday(year: number) {
-  // Gregorian Easter algorithm (Meeus/Jones/Butcher).
-  const a = year % 19;
-  const b = Math.floor(year / 100);
-  const c = year % 100;
-  const d = Math.floor(b / 4);
-  const e = b % 4;
-  const f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3);
-  const h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4);
-  const k = c % 4;
-  const l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
-  return new Date(year, month - 1, day);
+  const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+  return new Date(year,month-1,day);
 }
-
-function getSeason(date: Date): Season {
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-  const year = date.getFullYear();
-
-  // Easter styling takes priority over the wider spring theme.
-  const today = new Date(year, date.getMonth(), date.getDate());
-  const easter = easterSunday(year);
-  const easterStart = new Date(year, easter.getMonth(), easter.getDate() - 5);
-  const easterEnd = new Date(year, easter.getMonth(), easter.getDate() + 1);
-  if (today >= easterStart && today <= easterEnd) return "easter";
-
-  if ((month === 12 && day >= 27) || (month === 1 && day <= 7)) return "new-year";
-  if (month === 12 && day <= 26) return "christmas";
-  if (month === 2 && day >= 7 && day <= 15) return "valentines";
-  if ((month === 3 && day >= 20) || month === 4 || month === 5) return "spring";
-  if (month >= 6 && month <= 8) return "summer";
-  if (month === 9 && day <= 21) return "back-to-school";
-  if ((month === 9 && day >= 22) || (month === 10 && day <= 14)) return "autumn";
-  if ((month === 10 && day >= 15) || (month === 11 && day === 1)) return "halloween";
+function getSeason(date: Date): ThemeKey {
+  const month=date.getMonth()+1,day=date.getDate(),year=date.getFullYear();
+  const today=new Date(year,date.getMonth(),day),easter=easterSunday(year);
+  const start=new Date(year,easter.getMonth(),easter.getDate()-5),end=new Date(year,easter.getMonth(),easter.getDate()+1);
+  if(today>=start&&today<=end)return "easter";
+  if((month===12&&day>=27)||(month===1&&day<=7))return "new-year";
+  if(month===12&&day<=26)return "christmas";
+  if(month===2&&day>=7&&day<=15)return "valentines";
+  if((month===3&&day>=20)||month===4||month===5)return "spring";
+  if(month>=6&&month<=8)return "summer";
+  if(month===9&&day<=21)return "back-to-school";
+  if((month===9&&day>=22)||(month===10&&day<=14))return "autumn";
+  if((month===10&&day>=15)||(month===11&&day===1))return "halloween";
   return "everyday";
 }
-
-const labels: Record<Season, string> = {
-  "new-year": "A fresh year of learning",
-  valentines: "A little love for learning",
-  spring: "A fresh season to grow",
-  easter: "A season of fresh beginnings",
-  summer: "Make this summer count",
-  "back-to-school": "Welcome to a new learning season",
-  autumn: "Keep growing, one skill at a time",
-  halloween: "A little mystery. A lot of learning.",
-  christmas: "Season's greetings from UTECH",
-  everyday: "Learn. Build. Grow.",
+const labels: Record<ThemeKey,string> = {
+  everyday:"Learn. Build. Grow.","new-year":"A fresh year of learning","valentines":"A little love for learning","spring":"A fresh season to grow","easter":"A season of fresh beginnings","summer":"Make this summer count","back-to-school":"Welcome to a new learning season","autumn":"Keep growing, one skill at a time","halloween":"A little mystery. A lot of learning.","christmas":"Season's greetings from UTECH","eid":"Eid Mubarak","independence":"Happy Independence Day, Ghana","rainy":"Rainy season. Stay in and learn","dry":"Dry season. Keep your skills warm"
 };
-
-export default function SeasonalTheme({ children }: { children: React.ReactNode }) {
-  useEffect(() => {
-    const season = getSeason(new Date());
-    const root = document.documentElement;
-    root.dataset.season = season;
-    root.dataset.seasonLabel = labels[season];
-    return () => {
-      delete root.dataset.season;
-      delete root.dataset.seasonLabel;
+function applyTheme(theme: ThemeKey) {
+  const root=document.documentElement;
+  root.dataset.season=theme==="everyday"?"everyday":theme;
+  root.dataset.seasonLabel=labels[theme];
+  window.dispatchEvent(new CustomEvent("utech-theme-applied",{detail:theme}));
+}
+export default function SeasonalTheme({children}:{children:React.ReactNode}) {
+  useEffect(()=>{
+    let saved: string|null=null;
+    try{saved=localStorage.getItem("utech-theme");}catch{}
+    const selected=saved==="auto"||!saved?getSeason(new Date()):THEME_KEYS.includes(saved as ThemeKey)?saved as ThemeKey:getSeason(new Date());
+    applyTheme(selected);
+    const handle=(event:Event)=>{
+      const custom=event as CustomEvent<string>;
+      if(custom.detail==="auto"){applyTheme(getSeason(new Date()));return;}
+      if(THEME_KEYS.includes(custom.detail as ThemeKey))applyTheme(custom.detail as ThemeKey);
     };
-  }, []);
-
+    window.addEventListener("utech-theme-change",handle);
+    return()=>window.removeEventListener("utech-theme-change",handle);
+  },[]);
   return <>{children}</>;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SeasonalTheme from "@/components/seasonal/SeasonalTheme";
+import NavigationLoader from "@/components/layout/NavigationLoader";
 
 export const metadata: Metadata = {
   title: {
@@ -15,7 +16,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body><SeasonalTheme>{children}</SeasonalTheme></body>
+      <body>
+        <SeasonalTheme>
+          <NavigationLoader />
+          {children}
+        </SeasonalTheme>
+      </body>
     </html>
   );
 }

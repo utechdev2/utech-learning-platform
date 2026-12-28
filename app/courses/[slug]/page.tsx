@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getCourseFromDb, getLabs } from "@/lib/courses";
 import CourseProgress from "@/components/course/CourseProgress";
 import CertificateCard from "@/components/course/CertificateCard";
+import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 export default async function CoursePage({params}:{params:Promise<{slug:string}>}) {
   const {slug}=await params;
@@ -15,7 +16,7 @@ export default async function CoursePage({params}:{params:Promise<{slug:string}>
 
   return <main className="min-h-screen bg-[#f8fafc]">
     <header className="bg-[#0b1f3a] text-white"><div className="mx-auto max-w-5xl px-5 py-9 sm:px-6 sm:py-12">
-      <Link href="/courses" className="inline-flex items-center gap-2 text-sm font-bold text-blue-200 hover:text-white"><ArrowLeft size={16}/> All courses</Link>
+      <div className="flex items-center justify-between gap-3"><Link href="/courses" className="inline-flex items-center gap-2 text-sm font-bold text-blue-200 hover:text-white"><ArrowLeft size={16}/> All courses</Link><ThemeSwitcher compact /></div>
       <div className="mt-6 max-w-3xl">
         <div className="flex flex-wrap gap-2">
           <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-blue-200">{course.level}</span>

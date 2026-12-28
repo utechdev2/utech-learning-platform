@@ -6,6 +6,7 @@ import CourseLessonList from "@/components/course/CourseLessonList";
 import LessonCheckpoint from "@/components/lesson/LessonCheckpoint";
 import LessonContent from "@/components/lesson/LessonContent";
 import LessonSlides from "@/components/lesson/LessonSlides";
+import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 export default async function LessonPage({params}:{params:Promise<{course:string;lesson:string}>}) {
   const {course:courseSlug, lesson:lessonSlug}=await params;
@@ -25,7 +26,7 @@ export default async function LessonPage({params}:{params:Promise<{course:string
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href={`/courses/${course.slug}`} className="inline-flex items-center gap-2 text-sm font-bold text-[#0b1f3a]"><ArrowLeft size={16}/> Course overview</Link>
-        <div className="hidden items-center gap-2 text-sm font-bold text-slate-500 md:flex"><Menu size={17}/> Lesson {index+1} of {course.lessons.length}</div>
+        <div className="flex items-center gap-3"><div className="hidden items-center gap-2 text-sm font-bold text-slate-500 md:flex"><Menu size={17}/> Lesson {index+1} of {course.lessons.length}</div><ThemeSwitcher compact /></div>
       </div>
     </header>
 

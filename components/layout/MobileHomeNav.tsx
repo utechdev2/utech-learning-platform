@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 export default function MobileHomeNav() {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,7 @@ export default function MobileHomeNav() {
 
       {open && (
         <div className="absolute inset-x-0 top-full z-50 border-b border-slate-200 bg-white px-6 py-4 shadow-xl">
-          <div className="mx-auto flex max-w-7xl flex-col gap-2">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2">\n            <div className="px-4 py-2"><ThemeSwitcher /></div>
             <Link onClick={() => setOpen(false)} href="/courses" className="rounded-xl px-4 py-3 font-bold text-slate-700 hover:bg-slate-50 hover:text-[#155eef]">
               Courses
             </Link>

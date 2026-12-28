@@ -4,6 +4,7 @@ import { FormEvent, Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/browser";
+import ThemeSwitcher from "@/components/seasonal/ThemeSwitcher";
 
 function safeNext(value: string | null) {
   return value && value.startsWith("/") && !value.startsWith("//") ? value : "/dashboard";
@@ -43,7 +44,7 @@ export default function SignInPage() {
   return (
     <main className="min-h-screen bg-[#f8fafc] px-6 py-12">
       <div className="mx-auto max-w-md">
-        <Link href="/" className="font-black text-[#0b1f3a]">← UTECH Learning Hub</Link>
+        <div className="flex items-center justify-between gap-3"><Link href="/" className="font-black text-[#0b1f3a]">← UTECH Learning Hub</Link><ThemeSwitcher compact /></div>
         <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
           <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#155eef]">Welcome back</p>
           <h1 className="mt-2 text-3xl font-black text-[#0b1f3a]">Sign in</h1>

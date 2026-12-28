@@ -39,6 +39,7 @@ export default function StudentNav() {
             );
           })}
         </div>
+        <div className="hidden md:block"><ThemeSwitcher compact /></div>
 
         <button
           type="button"
